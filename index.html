@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediTrack AI · medicine reminders & home inventory</title>
+  <meta name="description" content="Track medicines, expiry dates, doses and refills for your whole family. Your data stays in this browser unless you choose to sync it to your own account.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- first-run welcome screen -->
+  <div id="welcome" class="welcome" hidden></div>
+
+  <!-- main application shell -->
+  <div id="shell" class="shell" hidden>
+    <aside id="side" class="side">
+      <a class="brand" href="#/dashboard"><span class="logo" aria-hidden="true">+</span><span>MediTrack <b>AI</b></span></a>
+      <nav id="nav" aria-label="Main navigation"></nav>
+    </aside>
+    <div id="scrim" class="scrim" hidden></div>
+    <div class="content">
+      <header class="top">
+        <button id="menuBtn" class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+        <a id="backBtn" class="back-btn" href="#/dashboard" hidden><span aria-hidden="true">←</span> Dashboard</a>
+        <label class="member-pick"><span>Viewing</span>
+          <select id="memberSel" aria-label="Family member"></select>
+        </label>
+        <span class="spacer"></span>
+        <a id="syncPill" class="badge" href="#/settings" aria-label="Sync status">Local only</a>
+        <a id="bell" class="icon-btn bell" href="#/notifications" aria-label="Notifications">🔔<span id="bellDot" class="dot" hidden></span></a>
+      </header>
+      <main id="main" tabindex="-1"></main>
+      <nav id="tabbar" class="tabbar" aria-label="Quick navigation"></nav>
+      <footer class="foot">MediTrack AI is a medication organisation and reminder tool. It is not a substitute for professional medical advice, and it never changes or recommends doses.</footer>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <dialog id="dlg"></dialog>
+  <noscript><p style="padding:2rem">MediTrack AI needs JavaScript to run.</p></noscript>
+  <!-- React 18 (CDN) powers the optional account / sync panel; the app still runs without it. -->
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="app.js"></script>
+</body>
+</html>
